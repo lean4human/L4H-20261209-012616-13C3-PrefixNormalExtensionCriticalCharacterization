@@ -24,6 +24,30 @@
           "value": "位置的超可加不等式判定前缀正规性。互补位置的和给出含 1 的词在尾部补足多少个零后，才可以再补 1 并保持前缀正规。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word can be extended by one. Every nonempty all-zero word is critical. For one leading one the bound is zero. When the padded length equals the bound the strict failure condition is false.",
+        "correspondence": {
+          "conclusion": "The equivalence selects precisely the prefix-normal words that fail to extend by one. For words containing ones, the bound determines the exact first permitted length.",
+          "correspondence": "Taking t=0 covers every word of the question. The position of each valid one is unaffected by zero padding. Appending one adds exactly the inequalities whose ranks sum to m. The maximum checks all positive complementary pairs, with automatic rank-zero endpoints for m>0 and a separate nonempty all-zero branch.",
+          "definitions": "List Bool encodes binary words and bounded drop and take encode contiguous factors. Count true implements the prefix and factor counts. ExtensionCritical requires prefix normality and failure after one is appended.",
+          "hypotheses": "Finite binary words of all lengths and arbitrary natural trailing-zero padding. The criticality predicate requires the padded word to be prefix normal.",
+          "reviewer": "site-review-2ORFZyBzUdo_ymO6-j40W0EZ2jByv1abXdu63mf8Vdk",
+          "scope": "The source is the v1 word-level question and the matching accepted manuscript passage. Chain insertion, adjacent swaps and connectivity concern generators. Enumeration concerns counts. The registration's position formula encodes the earlier padding threshold.",
+          "source_statement": "Adamson, Dudey, Fleischmann and Huch, arXiv:2508.19619v1, Section 3, PDF p. 14, paragraph after Lemma 22. The authors ask which prefix-normal words remain prefix normal after appending one and what characterizes the words that fail. Lemma 23 gives a sufficient palindrome condition."
+        },
+        "dependencies": "Definitions 1–2 and Remark 21 of the source, and Lemma 23 as partial evidence. Earlier position, suffix and zero-run characterizations are credited in the reading. The Lean target uses Mathlib list operations and natural order.",
+        "domains": "All finite binary words and natural padding lengths, with zero-based ranks for the ones.",
+        "evidence": {
+          "audit_sha256": "c9eb6d4e511c9e44760f7d23eb9755db983690052bd2901a49c458531a384ab7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9bc64a711531c5542d9d6f6e35448cb24a354fbbc886fbb71338d3883c470c19"
+        },
+        "nonvacuity": "10010001 has positions 0,3,7 and admits the appended one after two zeros. Before two zeros it is critical.",
+        "preparer": "site-publication-9d338e225a265a1170908a1faa2320356a9e4db8",
+        "reviewer": "site-review-2ORFZyBzUdo_ymO6-j40W0EZ2jByv1abXdu63mf8Vdk",
+        "source_sha256": "2cceb0764d2574b8bbedbc75219d7978ef115da62d0a7370cb271c75845a18fc",
+        "target_digest": "5bb13a75ecc697f097b2359334b16f60636cfdbc2eedc6a69b87cd9b80722f90"
+      },
       "source": {
         "authors": [
           "Duncan Adamson",
@@ -37,7 +61,7 @@
         "revision": "9d338e225a265a1170908a1faa2320356a9e4db8",
         "sha256": "2cceb0764d2574b8bbedbc75219d7978ef115da62d0a7370cb271c75845a18fc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5bb13a75ecc697f097b2359334b16f60636cfdbc2eedc6a69b87cd9b80722f90"
     }
   }
