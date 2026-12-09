@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list represents the source empty word. Positive padding of it yields nonempty all-zero words.",
+      "clause": "words-and-padding",
+      "conclusion": "The total length is w.length + t. Taking t = 0 covers every word of the source question.",
+      "definitions": "List Bool encodes the letters in order. List.replicate t false appends exactly t zeros.",
+      "dependencies": "Section 2 word and factor conventions and Section 3 Remark 21 on padding by zeros.",
+      "hypotheses": "The word, its length and the padding are unrestricted. Prefix normality is included in the characterized property.",
+      "nonvacuity": "The input 101 at t = 0 is critical. At t = 1 it yields 1010, which permits a final one.",
+      "quantifiers": "Every finite binary word and every natural padding length precede the equivalence.",
+      "scope_and_credit": "Adamson, Dudey, Fleischmann and Huch, arXiv:2508.19619v1 ask about one-letter extensions of prefix-normal words of each fixed length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero both counts are zero. Zero counts are implicit in the paper's all-zero words despite its printed count codomain.",
+      "clause": "prefix-normality",
+      "conclusion": "The prefix is itself a factor, so the universal upper bound is equivalent to equality of prefix count and maximum factor count.",
+      "definitions": "Drop and take give the exact factor occurrence. Take alone gives the prefix of the same length.",
+      "dependencies": "Adamson, Dudey, Fleischmann and Huch, arXiv:2508.19619v1, Definitions 1 and 2, PDF p. 4.",
+      "hypotheses": "The start-plus-length bound keeps the occurrence within the word. Counting true counts precisely the ones.",
+      "nonvacuity": "The factor 101 in 100101 has two ones against one in the prefix 100, witnessing failure.",
+      "quantifiers": "Every admissible start and length is tested, including overlapping occurrences.",
+      "scope_and_credit": "Fici and Lipták introduced the prefix-normal property in DLT 2011. The registered property is the same all-factor comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word extends to 1. A nonempty all-zero word has a final 1 and a prefix 0 after extension.",
+      "clause": "extension-critical",
+      "conclusion": "The second conjunct selects precisely the words that fail after appending one. The complement within the prefix-normal class gives the successful extensions.",
+      "definitions": "The appended true is placed immediately after the word. Both conjuncts use the same prefix-normal predicate.",
+      "dependencies": "Adamson, Dudey, Fleischmann and Huch, arXiv:2508.19619v1, Section 3 after Lemma 22 and Lemma 23. Earlier suffix criterion in Burcsi, Fici, Lipták, Raman and Sawada, arXiv:2003.03222v1, Lemma 2.3(3) and Section 3.",
+      "hypotheses": "The first conjunct requires the input word to be prefix normal before extension.",
+      "nonvacuity": "101 is prefix normal but 1011 has suffix 11 against prefix 10. Both 111 and 1111 are prefix normal.",
+      "quantifiers": "The conjunction applies to each padded word at the left side of the equivalence.",
+      "scope_and_credit": "The four source authors pose the characterization and prove the palindrome case. Burcsi et al. define the term in arXiv:1404.2824v1, Definition 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no ones the rank inequalities are vacuous. With at least one, i=j=0 forces a_0=0.",
+      "clause": "position-superadditivity",
+      "conclusion": "The shortest factor spanning ones i through i+j has length a_(i+j)−a_i+1. Prefix normality forces it to have length at least a_j+1. Conversely any factor with j+1 ones contains such a spanning interval, and the inequality makes its prefix long enough.",
+      "definitions": "onePosition skips zeros, decrements the rank at ones, and returns the number of letters before the requested one.",
+      "dependencies": "Burcsi, Fici, Lipták, Ruskey and Sawada, arXiv:1611.09017v1, Proposition 7(4), after subtracting one from the one-based ranks and positions.",
+      "hypotheses": "The sum bound makes each individual rank valid. Padding with zeros preserves every valid position.",
+      "nonvacuity": "The positions 0,2,3 of 1011 violate 2+2 ≤ 3. The positions 0,2 of 101 satisfy every old pair.",
+      "quantifiers": "All pairs of zero-based ranks with sum smaller than the number of ones are included.",
+      "scope_and_credit": "This is the earlier positional characterization of prefix normality. The independently compiled Lean proof establishes it directly from the factor comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If m is zero or one the range is empty and the bound is zero. Subtraction m−i is exact for each enumerated rank.",
+      "clause": "extension-bound",
+      "conclusion": "For m>0 the new comparisons involving rank zero hold because a_0=0. Every other new comparison is a_i+a_(m−i) ≤ n, so their conjunction is B(w) ≤ n.",
+      "definitions": "The max fold starting at zero computes the maximum over the displayed finite set including zero.",
+      "dependencies": "Burcsi, Fici, Lipták, Ruskey and Sawada, arXiv:1611.09017v1, Proposition 7(4). Equivalent zero-run threshold in Cicalese, Lipták and Rossi, arXiv:1712.05876v3, Lemmas 1–2 and Definition 11.",
+      "hypotheses": "Appending one creates exactly one new rank m, at position n. Old inequalities hold by the superadditivity condition.",
+      "nonvacuity": "In 10010001 the one positions 0,3,7 give B=10 and the original length is 8.",
+      "quantifiers": "The range supplies exactly the ranks i=k+1 with 1 ≤ i < m. Their complementary ranks m−i lie in the same interval.",
+      "scope_and_credit": "The formula in the registration expresses the earlier nonzero-word threshold by complementary positions of ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is excluded from the all-zero failure branch. For a single leading one the zero bound allows extension for every padding. At equality extension is possible.",
+      "clause": "failure-and-threshold",
+      "conclusion": "At m=0 the new comparison is 2n ≤ n, equivalent to n=0. At m>0 failure is n<B(w), equivalently t<B(w)−|w|.",
+      "definitions": "The first branch singles out nonempty all-zero words. The second is strict failure of the paired-rank bound at total length n.",
+      "dependencies": "Source Remark 21 and the paragraph after Lemma 22, the positional characterization and finite natural arithmetic.",
+      "hypotheses": "The original comparisons hold under superadditivity, so only the new rank tests can fail after an appended one.",
+      "nonvacuity": "For w=10010001, t=0 and t=1 are critical. At t=2 the padded length reaches 10 and the new one is allowed.",
+      "quantifiers": "The disjunction is evaluated for every w and t under the same positional superadditivity condition.",
+      "scope_and_credit": "The target answers the word-level question over all finite lengths. The distinct chain insertion question applies multiple word tests to a permutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9bc64a711531c5542d9d6f6e35448cb24a354fbbc886fbb71338d3883c470c19",
+  "repository": "lean4human/L4H-20261209-012616-13C3-PrefixNormalExtensionCriticalCharacterization",
+  "reviewer_operation": "site-review-2ORFZyBzUdo_ymO6-j40W0EZ2jByv1abXdu63mf8Vdk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source asks for a characterization of prefix-normal words that fail to extend by one and supplies a sufficient palindrome condition. The registered formula gives a concrete characterization of this open-ended question for every word by taking t=0. Padding preserves the one positions. The new rank inequalities for a nonzero word are precisely the positive complementary pairs, together with automatic comparisons with rank zero. For a word without ones the new inequality is 2n ≤ n. Both languages and the production Lean target give the complete equivalence. Earlier mathematical credit includes the one-position equivalence of Burcsi et al., Proposition 7(4), and the equivalent nonzero-word padding threshold of Cicalese et al., Lemmas 1–2. Indeed, remove trailing zeros to get a word of length r ending in one. The shortest suffix with m−i ones has length k=r−a_i. Prefix normality gives the prefix of length k at least m−i ones. When a_i+a_(m−i)>r this prefix has exactly m−i ones and its following zero run has length a_(m−i)−k. Conversely, any tied prefix and suffix counts can be checked at the shortest suffix of that count, which can only lengthen the following zero run. The earlier maximal run length is therefore max(0,B(w)−r). The frozen Lean solution checked both directions and the all-zero boundary.",
+  "source_digest": "2cceb0764d2574b8bbedbc75219d7978ef115da62d0a7370cb271c75845a18fc",
+  "target_id": "proposition"
+}
