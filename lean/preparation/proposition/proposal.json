@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given a binary word $w$ and $t\\ge 0$, put $n=|w|+t$",
+      "id": "words-and-padding",
+      "lean_fragment": "∀ (w : List Bool) (t : Nat),\n    ExtensionCritical (w ++ List.replicate t false)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word is prefix normal when every contiguous factor has at most as many ones as the prefix of the same length.",
+      "id": "prefix-normality",
+      "lean_fragment": "∀ start len : Nat, start + len ≤ w.length →\n    ((w.drop start).take len).count true ≤ (w.take len).count true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word $u$ is extension-critical when $u$ is prefix normal and $u1$ fails prefix normality.",
+      "id": "extension-critical",
+      "lean_fragment": "PrefixNormal w ∧ ¬ PrefixNormal (w ++ [true])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_i+a_j\\le a_{i+j}$ for all $i,j\\ge0$ with $i+j<m$",
+      "id": "position-superadditivity",
+      "lean_fragment": "∀ i j : Nat, i + j < w.count true →\n    PrefixNormalExtension.onePosition w i + PrefixNormalExtension.onePosition w j ≤\n      PrefixNormalExtension.onePosition w (i + j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $B(w)=\\max(\\{0\\}\\cup\\{a_i+a_{m-i}:1\\le i<m\\})$.",
+      "id": "extension-bound",
+      "lean_fragment": "let m := w.count true\n  (List.range (m - 1)).foldr\n    (fun k bound => max (onePosition w (k + 1) + onePosition w (m - (k + 1))) bound)\n    0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m=0$ and $n>0$, or $n<B(w)$.",
+      "id": "failure-and-threshold",
+      "lean_fragment": "((w.count true = 0 ∧ 0 < w.length + t) ∨ w.length + t < extensionBound w)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9d338e225a265a1170908a1faa2320356a9e4db8",
+  "reading": {
+    "en": {
+      "contribution": "The positional criterion gives the exact trailing-zero threshold, and classifies the empty and all-zero cases.",
+      "credit": "Adamson, Dudey, Fleischmann and Huch, arXiv:2508.19619v1 pose the question and give the palindrome case. Burcsi et al. define extension-critical words in arXiv:1404.2824v1, Definition 2. Burcsi, Fici, Lipták, Ruskey and Sawada, arXiv:1611.09017v1, Proposition 7(4) give the one-position characterization of prefix normality. Burcsi, Fici, Lipták, Raman and Sawada, arXiv:2003.03222v1, Lemma 2.3(3) and Section 3 give the suffix test. Cicalese, Lipták and Rossi, arXiv:1712.05876v3, Lemmas 1–2 and Definition 11 supply an equivalent padding threshold. The registration expresses that threshold using complementary one positions.",
+      "motivation": "Appending zero preserves prefix normality. Generation by one-letter extensions therefore depends on identifying which prefix-normal words also permit a final one.",
+      "statement": "Which prefix-normal binary words cease to be prefix normal when a $1$ is appended? The explicit characterization to establish is the following. Given a binary word $w$ and $t\\ge 0$, put $n=|w|+t$ and let $w$ have $m$ ones at zero-based positions $a_0<\\cdots<a_{m-1}$. Define $B(w)=\\max(\\{0\\}\\cup\\{a_i+a_{m-i}:1\\le i<m\\})$.\n\nThen $w0^t$ is extension-critical if and only if $a_i+a_j\\le a_{i+j}$ for all $i,j\\ge0$ with $i+j<m$, and either $m=0$ and $n>0$, or $n<B(w)$. For a nonempty word ending in $1$ with superadditive one positions, this gives exactly the critical trailing zero lengths $0\\le t<B(w)-|w|$.",
+      "title": "Characterization of extension-critical prefix-normal words"
+    },
+    "zh": {
+      "contribution": "用 1 的位置给出充要条件和精确补零阈值，并判定空词和全零词。",
+      "credit": "Adamson、Dudey、Fleischmann 和 Huch 在 arXiv:2508.19619v1 第 3 节提出问题并证明回文词的充分条件。Burcsi 等人在 arXiv:1404.2824v1 的定义 2 给出扩展临界词，在 arXiv:1611.09017v1 的命题 7(4) 给出位置判据，并在 arXiv:2003.03222v1 的引理 2.3(3) 和第 3 节给出后缀测试。Cicalese、Lipták 和 Rossi 在 arXiv:1712.05876v3 的引理 1–2 和定义 11 给出等价的补零阈值。本登记用互补下标的 1 的位置表达该阈值。",
+      "motivation": "在尾部补零始终保持前缀正规性。因此，逐字生成前缀正规词时需要判定哪些词还能补 1。",
+      "statement": "哪些前缀正规二进制词在尾部补 $1$ 后不再是前缀正规词？待证的显式刻画如下。给定二进制词 $w$ 和 $t\\ge 0$，置 $n=|w|+t$。设 $w$ 中有 $m$ 个 $1$，其从零起算的位置依次为 $a_0<\\cdots<a_{m-1}$。定义 $B(w)=\\max(\\{0\\}\\cup\\{a_i+a_{m-i}:1\\le i<m\\})$。\n\n$w0^t$ 是扩展临界词，当且仅当对所有满足 $i+j<m$ 的 $i,j\\ge0$ 都有 $a_i+a_j\\le a_{i+j}$，且满足以下两种情形之一：$m=0$ 且 $n>0$，或 $n<B(w)$。因此，对以 $1$ 结尾且 $1$ 的位置满足超可加性的非空词，使其成为扩展临界词的尾部补零长度恰为 $0\\le t<B(w)-|w|$。",
+      "title": "无法在尾部补 1 的前缀正规词的刻画"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-012616-13C3-PrefixNormalExtensionCriticalCharacterization",
+  "review_scope": {
+    "boundary_cases": "The empty word can be extended by one. Every nonempty all-zero word is critical. For one leading one the bound is zero. When the padded length equals the bound the strict failure condition is false.",
+    "correspondence": {
+      "conclusion": "The equivalence selects precisely the prefix-normal words that fail to extend by one. For words containing ones, the bound determines the exact first permitted length.",
+      "correspondence": "Taking t=0 covers every word of the question. The position of each valid one is unaffected by zero padding. Appending one adds exactly the inequalities whose ranks sum to m. The maximum checks all positive complementary pairs, with automatic rank-zero endpoints for m>0 and a separate nonempty all-zero branch.",
+      "definitions": "List Bool encodes binary words and bounded drop and take encode contiguous factors. Count true implements the prefix and factor counts. ExtensionCritical requires prefix normality and failure after one is appended.",
+      "hypotheses": "Finite binary words of all lengths and arbitrary natural trailing-zero padding. The criticality predicate requires the padded word to be prefix normal.",
+      "reviewer": "site-review-2ORFZyBzUdo_ymO6-j40W0EZ2jByv1abXdu63mf8Vdk",
+      "scope": "The source is the v1 word-level question and the matching accepted manuscript passage. Chain insertion, adjacent swaps and connectivity concern generators. Enumeration concerns counts. The registration's position formula encodes the earlier padding threshold.",
+      "source_statement": "Adamson, Dudey, Fleischmann and Huch, arXiv:2508.19619v1, Section 3, PDF p. 14, paragraph after Lemma 22. The authors ask which prefix-normal words remain prefix normal after appending one and what characterizes the words that fail. Lemma 23 gives a sufficient palindrome condition."
+    },
+    "dependencies": "Definitions 1–2 and Remark 21 of the source, and Lemma 23 as partial evidence. Earlier position, suffix and zero-run characterizations are credited in the reading. The Lean target uses Mathlib list operations and natural order.",
+    "domains": "All finite binary words and natural padding lengths, with zero-based ranks for the ones.",
+    "nonvacuity": "10010001 has positions 0,3,7 and admits the appended one after two zeros. Before two zeros it is critical.",
+    "preparer": "site-publication-9d338e225a265a1170908a1faa2320356a9e4db8",
+    "reviewer": "site-review-2ORFZyBzUdo_ymO6-j40W0EZ2jByv1abXdu63mf8Vdk",
+    "source_sha256": "2cceb0764d2574b8bbedbc75219d7978ef115da62d0a7370cb271c75845a18fc",
+    "target_digest": "5bb13a75ecc697f097b2359334b16f60636cfdbc2eedc6a69b87cd9b80722f90"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Duncan Adamson",
+      "Moritz Dudey",
+      "Pamela Fleischmann",
+      "Annika Huch"
+    ],
+    "locator": "§3, PDF p. 14, paragraph immediately after Lemma 22. “And what are the characteristics of words where this is not possible?” The preceding sentence refers to appending 1 while preserving prefix normality.",
+    "path": "README.md",
+    "prior_credit": "The authors ask the general characterization question in arXiv v1. They attribute the notion of extension-critical words to Burcsi et al. [3, 6]. Lemma 23 proves that prefix-normal palindromes containing a zero are extension-critical. Propositions 24 and 25 give results about parents and chain generators. The one-position formula is the explicit criterion specified by this registration.",
+    "revision": "9d338e225a265a1170908a1faa2320356a9e4db8",
+    "sha256": "2cceb0764d2574b8bbedbc75219d7978ef115da62d0a7370cb271c75845a18fc"
+  },
+  "source_digest": "2cceb0764d2574b8bbedbc75219d7978ef115da62d0a7370cb271c75845a18fc",
+  "sources": {
+    "README.md": {
+      "sha256": "2cceb0764d2574b8bbedbc75219d7978ef115da62d0a7370cb271c75845a18fc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Basic\n\n/-- Every contiguous factor has at most as many ones as its equal-length prefix. -/\ndef PrefixNormalExtension.PrefixNormal (w : List Bool) : Prop :=\n  ∀ start len : Nat, start + len ≤ w.length →\n    ((w.drop start).take len).count true ≤ (w.take len).count true\n\n/-- The zero-based position of the one of rank `k`, with ranks starting at zero.\n    It returns the word length when the rank is out of range. -/\ndef PrefixNormalExtension.onePosition : List Bool → Nat → Nat\n  | [], _ => 0\n  | false :: w, k => PrefixNormalExtension.onePosition w k + 1\n  | true :: _, 0 => 0\n  | true :: w, k + 1 => PrefixNormalExtension.onePosition w k + 1\n\n/-- Superadditivity of the valid one positions. -/\ndef PrefixNormalExtension.SuperadditivePositions (w : List Bool) : Prop :=\n  ∀ i j : Nat, i + j < w.count true →\n    PrefixNormalExtension.onePosition w i + PrefixNormalExtension.onePosition w j ≤\n      PrefixNormalExtension.onePosition w (i + j)\n\nopen PrefixNormalExtension in\n/-- Maximum sum of complementary positive-rank one positions, or zero\n    if the word has fewer than two ones. -/\ndef PrefixNormalExtension.extensionBound (w : List Bool) : Nat :=\n  let m := w.count true\n  (List.range (m - 1)).foldr\n    (fun k bound => max (onePosition w (k + 1) + onePosition w (m - (k + 1))) bound)\n    0\n\nopen PrefixNormalExtension in\n/-- A prefix-normal word whose extension by one fails prefix normality. -/\ndef PrefixNormalExtension.ExtensionCritical (w : List Bool) : Prop :=\n  PrefixNormal w ∧ ¬ PrefixNormal (w ++ [true])\n\nopen PrefixNormalExtension in\n/-- The structural characterization of extension-critical prefix-normal words. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (w : List Bool) (t : Nat),\n    ExtensionCritical (w ++ List.replicate t false) ↔\n      SuperadditivePositions w ∧\n        ((w.count true = 0 ∧ 0 < w.length + t) ∨ w.length + t < extensionBound w)\n",
+    "state": "preparing",
+    "target_digest": "5bb13a75ecc697f097b2359334b16f60636cfdbc2eedc6a69b87cd9b80722f90"
+  },
+  "target_id": "proposition"
+}
