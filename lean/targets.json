@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-012616-13C3-PrefixNormalExtensionCriticalCharacterization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which prefix-normal binary words cease to be prefix normal when a $1$ is appended? The explicit characterization to establish is the following. Given a binary word $w$ and $t\\ge 0$, put $n=|w|+t$ and let $w$ have $m$ ones at zero-based positions $a_0<\\cdots<a_{m-1}$. Define $B(w)=\\max(\\{0\\}\\cup\\{a_i+a_{m-i}:1\\le i<m\\})$.\n\nThen $w0^t$ is extension-critical if and only if $a_i+a_j\\le a_{i+j}$ for all $i,j\\ge0$ with $i+j<m$, and either $m=0$ and $n>0$, or $n<B(w)$. For a nonempty word ending in $1$ with superadditive one positions, this gives exactly the critical trailing zero lengths $0\\le t<B(w)-|w|$.",
+          "title": "Characterization of extension-critical prefix-normal words",
+          "value": "The position inequalities describe the full domain of prefix-normal words. The complementary sums give the exact threshold at which padding a nonzero word with trailing zeros permits a final one."
+        },
+        "zh": {
+          "statement": "哪些前缀正规二进制词在尾部补 $1$ 后不再是前缀正规词？待证的显式刻画如下。给定二进制词 $w$ 和 $t\\ge 0$，置 $n=|w|+t$。设 $w$ 中有 $m$ 个 $1$，其从零起算的位置依次为 $a_0<\\cdots<a_{m-1}$。定义 $B(w)=\\max(\\{0\\}\\cup\\{a_i+a_{m-i}:1\\le i<m\\})$。\n\n$w0^t$ 是扩展临界词，当且仅当对所有满足 $i+j<m$ 的 $i,j\\ge0$ 都有 $a_i+a_j\\le a_{i+j}$，且满足以下两种情形之一：$m=0$ 且 $n>0$，或 $n<B(w)$。因此，对以 $1$ 结尾且 $1$ 的位置满足超可加性的非空词，使其成为扩展临界词的尾部补零长度恰为 $0\\le t<B(w)-|w|$。",
+          "title": "无法在尾部补 1 的前缀正规词的刻画",
+          "value": "位置的超可加不等式判定前缀正规性。互补位置的和给出含 1 的词在尾部补足多少个零后，才可以再补 1 并保持前缀正规。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Duncan Adamson",
+          "Moritz Dudey",
+          "Pamela Fleischmann",
+          "Annika Huch"
+        ],
+        "locator": "§3, PDF p. 14, paragraph immediately after Lemma 22. “And what are the characteristics of words where this is not possible?” The preceding sentence refers to appending 1 while preserving prefix normality.",
+        "path": "README.md",
+        "prior_credit": "The authors ask the general characterization question in arXiv v1. They attribute the notion of extension-critical words to Burcsi et al. [3, 6]. Lemma 23 proves that prefix-normal palindromes containing a zero are extension-critical. Propositions 24 and 25 give results about parents and chain generators. The one-position formula is the explicit criterion specified by this registration.",
+        "revision": "9d338e225a265a1170908a1faa2320356a9e4db8",
+        "sha256": "2cceb0764d2574b8bbedbc75219d7978ef115da62d0a7370cb271c75845a18fc"
+      },
+      "state": "preparing",
+      "target_digest": "5bb13a75ecc697f097b2359334b16f60636cfdbc2eedc6a69b87cd9b80722f90"
+    }
+  }
 }
